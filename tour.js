@@ -6,10 +6,31 @@ const sceneCache=new Map();
 const keyText=new URLSearchParams(location.search).get('view');
 let key;
 function blobURL(data){return URL.createObjectURL(new Blob([data],{type:'image/jpeg'}));}
+const mediaRoot='https://cdn.jsdelivr.net/gh/hongyangjian/panorama-viewer-7fd25@c7c80f0cf967f399f1d2c881837edfdcd20f4864/';
+async function fetchEncrypted(file) {
+ const controllers=[new AbortController(),new AbortController()];
+ let fallbackTimer;
+ const read=async(url,signal)=>{
+  const result=await fetch(url,{signal,referrerPolicy:'no-referrer'});
+  if(!result.ok)throw Error('资源未就绪');
+  return new Uint8Array(await result.arrayBuffer());
+ };
+ try{
+  // Prefer the CDN. A direct-origin request also runs when the CDN is slow or unavailable.
+  return await new Promise((resolve,reject)=>{
+   let failed=0,started=false;
+   const onFailure=()=>{if(++failed===2)reject(Error('图片未能载入'));};
+   const fallback=()=>{
+    if(started)return;started=true;
+    read(file,controllers[1].signal).then(resolve,onFailure);
+   };
+   fallbackTimer=setTimeout(fallback,2500);
+   read(mediaRoot+file,controllers[0].signal).then(resolve,()=>{onFailure();fallback();});
+  });
+ }finally{clearTimeout(fallbackTimer);for(const c of controllers)c.abort();}
+}
 async function fetchParts(file){
- const response=await fetch(file,{referrerPolicy:'no-referrer'});
- if(!response.ok) throw Error('未能载入点位');
- const bytes=new Uint8Array(await response.arrayBuffer());
+ const bytes=await fetchEncrypted(file);
  const clear=new Uint8Array(await crypto.subtle.decrypt({name:'AES-GCM',iv:bytes.subarray(0,12)},key,bytes.subarray(12)));
  const view=new DataView(clear.buffer),parts=[];
  for(let p=0;p<clear.length;){
