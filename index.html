@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="referrer" content="no-referrer">
+<meta name="theme-color" content="#171b1a">
+<meta name="robots" content="noindex,nofollow,noarchive">
+<meta name="description" content="住宅全屋 360° 实景，拖动环视，轻点缩略图切换房间。">
+<meta property="og:title" content="凤凰和美 · 全屋360°实景">
+<meta property="og:description" content="10 个现场拍摄点位，拖动即可环顾四周。">
+<title>凤凰和美 · 全屋360°实景</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="viewer/pannellum.css">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main id="tour">
+<div id="panorama" role="region" aria-label="可拖动的360度全景"></div>
+<div class="shade"></div>
+<header><div><div class="project"><b id="projectName">住宅</b> <span>／</span> 全屋实景</div><h1 id="room">全景导览</h1></div><button class="menu pill" id="menu" aria-expanded="false" aria-controls="sheet"><span class="squares" aria-hidden="true">⊞</span> 房间目录</button></header>
+<div role="status" id="busy">正在打开全景…</div><div id="tip" class="tip" hidden>单指拖动环视 · 双指缩放</div>
+<div id="fault" class="fault" role="alert" hidden><p>这个点位未能加载</p><button class="pill" id="retry">重新加载</button></div>
+<footer><div class="footline"><span>拍摄点位</span><span id="count">01 / 10</span></div><nav id="rail" aria-label="切换拍摄点位"></nav></footer>
+<section id="sheet" hidden aria-label="房间目录" role="dialog" aria-modal="true"><div class="panel"><div class="sheethead"><h2>房间目录</h2><button id="close" aria-label="关闭房间目录">×</button></div><div id="grid"></div></div></section>
+<noscript><div class="fault">请允许此页面运行 JavaScript 以浏览全景。</div></noscript>
+</main>
+<script src="viewer/pannellum.js"></script><script src="tour.js"></script>
+</body></html>
